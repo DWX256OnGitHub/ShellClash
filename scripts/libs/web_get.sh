@@ -4,11 +4,10 @@ webget() (
     if pidof CrashCore >/dev/null; then
         setproxy #设置临时代理，【$1】代表下载目录，【$2】代表在线地址
         url=$(printf '%s\n' "$2" |
-            sed -e 's#https://.*jsdelivr.net/gh/juewuy/ShellCrash[@|/]#https://raw.githubusercontent.com/juewuy/ShellCrash/#' \
-                -e 's#https://gh.jwsc.eu.org/#https://raw.githubusercontent.com/juewuy/ShellCrash/#')
+            sed 's#https://.*jsdelivr.net/gh/DWX256OnGitHub/ShellClash[@|/]#https://raw.githubusercontent.com/DWX256OnGitHub/ShellClash/#')
     else
         url=$(printf '%s\n' "$2" |
-            sed 's#https://raw.githubusercontent.com/juewuy/ShellCrash/#https://testingcf.jsdelivr.net/gh/juewuy/ShellCrash@#')
+            sed 's#https://raw.githubusercontent.com/DWX256OnGitHub/ShellClash/#https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@#')
     fi
     # ===============================================
 

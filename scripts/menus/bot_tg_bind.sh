@@ -12,12 +12,6 @@ private_bot() {
     top_box "$BOT_TG_PRIVATE_TOP"
 }
 
-public_bot() {
-    comp_box "$BOT_TG_PUBLIC_HINT"
-    TOKEN=publictoken
-    url_tg=https://tgbot.jwsc.eu.org/publictoken/getUpdates
-}
-
 tg_push_token() {
     push_TG="$TOKEN"
     setconfig push_TG "$TOKEN"

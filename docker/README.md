@@ -1,8 +1,8 @@
-# ShellCrash (Official Docker Image)
+# ShellCrash Docker Image
 
-**ShellCrash 官方 Docker 镜像**，用于在容器环境中运行 ShellCrash，支持 **HTTP / SOCKS 代理** 与 **旁路由透明代理** 两种部署模式。
+**ShellCrash 修改版（fork）Docker 镜像**，用于在容器环境中运行 ShellCrash，支持 **HTTP / SOCKS 代理** 与 **旁路由透明代理** 两种部署模式。
 
-该镜像由 **ShellCrash 官方维护**，基于原项目脚本构建，并通过 Docker 多架构机制发布。
+该镜像由本仓库通过 GitHub Actions 构建并发布至 **GitHub Container Registry (GHCR)**。
 
 ------
 
@@ -15,7 +15,7 @@ docker run -d \
   --name shellcrash \
   -p 7890:7890 \
   -p 9999:9999 \
-  juewuy/shellcrash:latest
+  ghcr.io/dwx256ongithub/shellcrash:latest
 ```
 
 ------
@@ -60,7 +60,7 @@ docker run -d \
   --sysctl net.ipv4.ip_forward=1 \
   --device /dev/net/tun:/dev/net/tun \
   --restart unless-stopped \
-  juewuy/shellcrash:latest
+  ghcr.io/dwx256ongithub/shellcrash:latest
 ```
 
 ### 3. 配置需要路由的设备
@@ -108,7 +108,7 @@ cd /tmp/ShellCrash
 ### 2. 下载Compose模版
 
 ```shell
-curl -sSL https://testingcf.jsdelivr.net/gh/juewuy/ShellCrash@dev/docker/compose.yml -O
+curl -sSL https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/docker/compose.yml -O
 ```
 
 ### 3. 根据本地环境修改Compose模版

@@ -62,8 +62,7 @@ upgrade() {
             setcrt
             ;;
         6)
-            msg_alert -t 2 "$UPG_PAC_LINK\033[30;47m http://$host:$db_port/ui/pac \033[0m" \
-                "$UPG_PAC_GUIDE\033[4;32mhttps://juewuy.github.io/ehRUeewcv\033[0m"
+            msg_alert -t 2 "$UPG_PAC_LINK\033[30;47m http://$host:$db_port/ui/pac \033[0m"
             ;;
         7)
             setserver
@@ -194,8 +193,7 @@ setcpucore() {
     cpucore_list="armv5 armv7 arm64 386 amd64 mipsle-softfloat mipsle-hardfloat mips-softfloat"
 
     comp_box "\033[31m$UPG_CPUCORE_HINT1\033[0m" \
-        "$UPG_CPUCORE_HINT2" \
-        "$UPG_CPUCORE_HINT3\033[36;4mhttps://juewuy.github.io/bdaz\033[0m"
+        "$UPG_CPUCORE_HINT2"
     content_line "$UPG_CPUCORE_LIST"
     separator_line "-"
 
@@ -985,7 +983,7 @@ setdb() {
             ;;
         2)
             db_type=meta_xd
-            setconfig external_ui_url "https://raw.githubusercontent.com/juewuy/ShellCrash/update/bin/dashboard/meta_xd.tar.gz"
+            setconfig external_ui_url "https://raw.githubusercontent.com/DWX256OnGitHub/ShellClash/dev/bin/dashboard/meta_xd.tar.gz"
             dbdir
             ;;
         3)
@@ -1230,7 +1228,7 @@ setserver() {
                 separator_line "="
                 content_line "\033[32m$UPG_SOURCE_VER_GETTING\033[0m"
                 . "$CRASHDIR"/libs/web_get_lite.sh
-                list=$(web_get_lite https://api.github.com/repos/juewuy/ShellCrash/tags | grep -E '"name": "[0-9]' | cut -d '"' -f4)
+                list=$(web_get_lite https://api.github.com/repos/DWX256OnGitHub/ShellClash/tags | grep -E '"name": "[0-9]' | cut -d '"' -f4)
                 if [ "$?" = "0" ]; then
                     content_line "\033[32m$UPG_SOURCE_VER_OK\033[0m"
                     separator_line "="

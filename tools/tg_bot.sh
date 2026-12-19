@@ -42,17 +42,10 @@ send_msg() {
 }
 send_help(){
     TEXT=$(cat <<EOF
-进群讨论：
-https://t.me/+RKujv98Gbx5zGY-P
 项目地址：
-https://github.com/juewuy/ShellCrash
-相关教程：
-https://juewuy.github.io
-请喝咖啡：
-https://juewuy.github.io/yOF4Yf06Q/
-友情机场： 
-https://dler.pro/auth/register?affid=89698
-https://pub.bigmeok.me?code=2PuWY9I7
+https://github.com/DWX256OnGitHub/ShellClash
+问题反馈：
+https://github.com/DWX256OnGitHub/ShellClash/issues
 EOF
 )
 	send_msg "$TEXT"

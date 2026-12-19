@@ -17,7 +17,6 @@ logger() {
         [ -n "$device_name" ] && log_text="$log_text($device_name)"
         [ -n "$push_TG" ] && {
             url="https://api.telegram.org/bot${push_TG}/sendMessage"
-            [ "$push_TG" = 'publictoken' ] && url='https://tgbot.jwsc.eu.org/publictoken/sendMessage'
             content="{\"chat_id\":\"${chat_ID}\",\"text\":\"$log_text\"}"
             web_json_post "$url" "$content" &
         }

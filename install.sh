@@ -8,7 +8,7 @@ echo "**                             by  Juewuy    **"
 echo "***********************************************"
 
 language=chs
-[ -z "$url" ] && url="https://testingcf.jsdelivr.net/gh/juewuy/ShellCrash@master"
+[ -z "$url" ] && url="https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev"
 
 # 内置工具
 cecho() {
@@ -47,7 +47,7 @@ webget() {
     fi
 }
 error_down() {
-    cecho "请参考 \033[32mhttps://github.com/juewuy/ShellCrash/blob/master/README_CN.md"
+    cecho "请参考 \033[32mhttps://github.com/DWX256OnGitHub/ShellClash/blob/dev/README_CN.md"
     cecho "\033[33m使用其他安装源重新安装！\033[0m"
 }
 
@@ -326,7 +326,7 @@ check_version() {
 	# 输出
 	cecho "最新版本：\033[32m$versionsh\033[0m"
 	echo "-----------------------------------------------"
-	cecho "\033[44m如遇问题请加TG群反馈：\033[42;30m t.me/ShellClash \033[0m"
+	cecho "\033[44m如遇问题请提交Issue：\033[42;30m github.com/DWX256OnGitHub/ShellClash/issues \033[0m"
 	cecho "\033[37m支持各种基于openwrt的路由器设备"
 	cecho "\033[33m支持Debian、Centos等标准Linux系统\033[0m"
 }

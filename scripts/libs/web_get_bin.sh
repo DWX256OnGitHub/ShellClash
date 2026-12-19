@@ -1,15 +1,16 @@
 . "$CRASHDIR"/libs/web_get.sh
 
 get_bin() { #专用于项目内部文件的下载
-    [ -z "$update_url" ] && update_url=https://testingcf.jsdelivr.net/gh/juewuy/ShellCrash@master
+    [ -z "$update_url" ] && update_url=https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev
     if [ -n "$url_id" ]; then
-        [ -n "$release_type" ] && rt="$release_type" || rt=master
-        echo "$2" | grep -q '^bin/' && rt=update #/bin文件改为在update分支下载
-        echo "$2" | grep -qE '^public/|^rules/' && rt=dev #/public和/rules文件改为在dev分支下载    
-        if [ "$url_id" = 101 -o "$url_id" = 104 ]; then
-            bin_url="$(grep "$url_id" "$CRASHDIR"/configs/servers_chs.list | awk '{print $3}')@$rt/$2" #jsdelivr特殊处理
+        bin_base="$(grep "$url_id" "$CRASHDIR"/configs/servers_chs.list | awk '{print $3}')"
+        if [ -z "$bin_base" ]; then
+            bin_url="https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/$2"
         else
-            bin_url="$(grep "$url_id" "$CRASHDIR"/configs/servers_chs.list | awk '{print $3}')/$rt/$2"
+            case "$bin_base" in
+                *jsdelivr.net*) bin_url="${bin_base}@dev/$2" ;;
+                *) bin_url="${bin_base}/dev/$2" ;;
+            esac
         fi
     else
         bin_url="$update_url/$2"
