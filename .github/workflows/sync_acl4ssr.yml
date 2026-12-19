@@ -1,0 +1,80 @@
+name: Sync ACL4SSR rules
+
+on:
+  schedule:
+    - cron: "0 18 * * *" # UTC 18:00 = 北京时间次日 02:00
+  workflow_dispatch:
+
+concurrency:
+  group: sync-acl4ssr-dev
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  ACL4SSR_REPO: ACL4SSR/ACL4SSR
+  ACL4SSR_BRANCH: master
+  TARGET_BRANCH: dev
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout fork
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ env.TARGET_BRANCH }}
+          fetch-depth: 0
+          token: ${{ secrets.SYNC_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Pull latest ACL4SSR rules
+        id: sync
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/ACL4SSR
+          git clone --depth 1 --branch "${ACL4SSR_BRANCH}" "https://github.com/${ACL4SSR_REPO}.git" /tmp/ACL4SSR
+          dst="rules/ACL4SSR/Clash"
+          rm -rf "$dst"
+          mkdir -p "$dst/Ruleset" "$dst/config"
+          cp /tmp/ACL4SSR/Clash/*.list "$dst/"
+          cp /tmp/ACL4SSR/Clash/Ruleset/*.list "$dst/Ruleset/"
+          cp /tmp/ACL4SSR/Clash/GeneralClashConfig.yml "$dst/"
+          cp /tmp/ACL4SSR/Clash/config/*.ini "$dst/config/"
+          git add "$dst"
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "upstream_sha=$(git -C /tmp/ACL4SSR rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit and push
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(acl4ssr): 同步官方 ACL4SSR 规则 (${ACL4SSR_REPO}@${ACL4SSR_BRANCH})"
+          git push origin "HEAD:${TARGET_BRANCH}"
+
+      - name: Write summary
+        if: always()
+        env:
+          CHANGED: ${{ steps.sync.outputs.changed }}
+          UPSTREAM_SHA: ${{ steps.sync.outputs.upstream_sha }}
+        run: |
+          {
+            echo "## ACL4SSR 规则同步"
+            echo ""
+            echo "- 官方仓库：\`${ACL4SSR_REPO}@${ACL4SSR_BRANCH}\`"
+            echo "- 同步目录：\`rules/ACL4SSR/Clash\`"
+            if [ "${CHANGED}" = "true" ]; then
+              echo "- 结果：已同步并推送，上游提交 \`${UPSTREAM_SHA}\`"
+            elif [ "${CHANGED}" = "false" ]; then
+              echo "- 结果：已是最新，无变更"
+            else
+              echo "- 结果：同步过程出现问题，请查看运行日志"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
