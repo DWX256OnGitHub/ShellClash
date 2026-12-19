@@ -30,6 +30,7 @@ settings() {
         }
         content_line "7) $SET_MENU_IPV6\t\033[36m$ipv6_redir\033[0m"
         content_line "8) $SET_MENU_UDP_BUFFER\t\033[36m$udp_buffer\033[0m"
+        content_line "9) $SET_MENU_AUTH"
         btm_box "" \
             "a) \033[31m$SET_MENU_RESET\033[0m" \
             "b) \033[36m$SET_MENU_LANG\033[0m" \
@@ -157,6 +158,9 @@ settings() {
                     "$SET_UDP_BUFFER_RESTART"
             fi
             setconfig udp_buffer "$udp_buffer"
+            ;;
+        9)
+            auth_manage_menu
             ;;
         a)
             BACK_TAR="$CRASHDIR/configs.tar.gz"
@@ -514,6 +518,74 @@ proxy_auth_menu() {
     done
 }
 
+set_panel_secret() {
+    comp_box "$ADV_PANEL_PASS_HINT"
+    read -r -p "$ADV_PANEL_PASS_INPUT> " input
+    case "$input" in
+    "")
+        return
+        ;;
+    r | R)
+        secret=$(auth_gen_token 16)
+        setconfig secret "'$secret'"
+        msg_alert -t 5 "\033[32m$ADV_PANEL_PASS_RANDOM\033[0m" \
+            "\033[36m$secret\033[0m"
+        ;;
+    0)
+        if [ "$firewall_area" = "4" ]; then
+            msg_alert "\033[31m$ADV_PANEL_PASS_REQUIRED\033[0m"
+        else
+            secret=""
+            setconfig secret
+            msg_alert "\033[32m$ADV_PANEL_PASS_REMOVED\033[0m"
+        fi
+        ;;
+    *)
+        if auth_token_valid "$input"; then
+            secret=$input
+            setconfig secret "'$secret'"
+            common_success
+        else
+            msg_alert "\033[31m$ADV_PANEL_PASS_INVALID\033[0m"
+        fi
+        ;;
+    esac
+}
+
+auth_manage_menu() {
+    while true; do
+        . "$CFG_PATH" >/dev/null 2>&1
+        auth_num=$(auth_count)
+        if [ "$auth_num" -gt 0 ]; then
+            auth_dsc="\033[36m$auth_num\033[0m"
+        else
+            auth_dsc="\033[33m$COMMON_UNSET\033[0m"
+        fi
+        [ -n "$secret" ] && secret_dsc="\033[36m******\033[0m" || secret_dsc="\033[33m$COMMON_UNSET\033[0m"
+        comp_box "\033[30;47m$AUTH_CENTER_TITLE\033[0m" \
+            "$AUTH_CENTER_DESC"
+        content_line "1) $AUTH_CENTER_AUTH：\t$auth_dsc"
+        content_line "2) $AUTH_CENTER_SECRET：\t$secret_dsc"
+        btm_box "" \
+            "0) $COMMON_BACK"
+        read -r -p "$COMMON_INPUT> " num
+        case "$num" in
+        "" | 0)
+            break
+            ;;
+        1)
+            proxy_auth_menu
+            ;;
+        2)
+            set_panel_secret
+            ;;
+        *)
+            errornum
+            ;;
+        esac
+    done
+}
+
 # 端口设置
 set_adv_config() {
     while true; do
@@ -576,37 +648,7 @@ set_adv_config() {
             fi
             ;;
         6)
-            comp_box "$ADV_PANEL_PASS_HINT"
-            read -r -p "$ADV_PANEL_PASS_INPUT> " input
-            case "$input" in
-            "")
-                continue
-                ;;
-            r | R)
-                secret=$(auth_gen_token 16)
-                setconfig secret "'$secret'"
-                msg_alert -t 5 "\033[32m$ADV_PANEL_PASS_RANDOM\033[0m" \
-                    "\033[36m$secret\033[0m"
-                ;;
-            0)
-                if [ "$firewall_area" = "4" ]; then
-                    msg_alert "\033[31m$ADV_PANEL_PASS_REQUIRED\033[0m"
-                else
-                    secret=""
-                    setconfig secret
-                    msg_alert "\033[32m$ADV_PANEL_PASS_REMOVED\033[0m"
-                fi
-                ;;
-            *)
-                if auth_token_valid "$input"; then
-                    secret=$input
-                    setconfig secret "'$secret'"
-                    common_success
-                else
-                    msg_alert "\033[31m$ADV_PANEL_PASS_INVALID\033[0m"
-                fi
-                ;;
-            esac
+            set_panel_secret
             ;;
         8)
             comp_box "\033[33m$ADV_HOST_WARN_LAN\033[0m" \

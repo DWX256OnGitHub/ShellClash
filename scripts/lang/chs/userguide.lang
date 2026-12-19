@@ -13,6 +13,7 @@ UG_PURE_AUTH_NEW="已生成代理账号（用户名:密码，请妥善保存）�
 UG_PURE_AUTH_SET="代理账号认证：已启用"
 UG_PURE_SECRET_NEW="已生成面板访问密码（请妥善保存）："
 UG_PURE_SECRET_SET="面板访问密码：已启用"
+UG_PURE_MANAGE_HINT="可在【功能设置 → 代理账号与面板密码】中随时修改"
 UG_RESTORE_OK="脚本设置已还原！请重新启动脚本！"
 UG_IP_FORWARD_WARN="检测到你的设备尚未开启IP转发，局域网设备将无法正常连接网络，是否立即开启？"
 UG_CONTAINER_WARN="注意：容器/虚拟机环境，需要用户手动在宿主机启用IP转发！"

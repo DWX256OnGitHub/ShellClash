@@ -14,6 +14,7 @@ SET_MENU_UDP_BUFFER="提高UDP缓冲上限(16 MiB)："
 SET_MENU_RESET="重置/备份/还原脚本设置"
 SET_MENU_LANG="多语言切换"
 SET_MENU_UI="UI切换"
+SET_MENU_AUTH="代理账号与面板密码"
 
 # =================================================
 # Main menu messages
@@ -145,6 +146,10 @@ AUTH_MENU_RANDOM="生成随机账号"
 AUTH_MENU_RANDOM_OK="已生成随机账号，请妥善保存："
 AUTH_MENU_VIEW="查看账号密码"
 AUTH_MENU_VIEW_TITLE="代理账号列表（明文，请勿泄露给他人）："
+AUTH_CENTER_TITLE="代理认证与面板密码"
+AUTH_CENTER_DESC="管理 HTTP/SOCKS5 代理账号认证以及管理面板访问密码"
+AUTH_CENTER_AUTH="HTTP/SOCKS5 代理账号"
+AUTH_CENTER_SECRET="面板访问密码"
 # Host
 ADV_HOST_WARN_LAN="如果你的局域网网段不是 192.168.x / 172.16.x / 10.x，请务必修改！"
 ADV_HOST_WARN_CHANGE="设置后如本机 Host 地址发生变化，请务必重新修改！"

@@ -128,7 +128,8 @@ forwhat() {
                 "$UG_PURE_TIP" \
                 "$UG_PURE_PORT \033[36m$mix_port\033[0m" \
                 "$auth_notice" \
-                "$secret_notice"
+                "$secret_notice" \
+                "$UG_PURE_MANAGE_HINT"
             break
             ;;
         4)

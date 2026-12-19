@@ -14,6 +14,7 @@ SET_MENU_UDP_BUFFER="Raise UDP Buffer Limit (16 MiB):"
 SET_MENU_RESET="Reset / Backup / Restore Script Settings"
 SET_MENU_LANG="Language"
 SET_MENU_UI="UI Switch"
+SET_MENU_AUTH="Proxy Accounts & Panel Password"
 
 # =================================================
 # Main menu messages
@@ -141,6 +142,10 @@ AUTH_MENU_RANDOM="Generate random account"
 AUTH_MENU_RANDOM_OK="Random account generated, keep it safe:"
 AUTH_MENU_VIEW="View account passwords"
 AUTH_MENU_VIEW_TITLE="Proxy account list (plaintext, keep it private):"
+AUTH_CENTER_TITLE="Proxy Authentication & Panel Password"
+AUTH_CENTER_DESC="Manage HTTP/SOCKS5 proxy accounts and the dashboard access password"
+AUTH_CENTER_AUTH="HTTP/SOCKS5 proxy accounts"
+AUTH_CENTER_SECRET="Panel password"
 # Host
 ADV_HOST_WARN_LAN="If your LAN subnet is not 192.168.x / 172.16.x / 10.x, you must modify it!"
 ADV_HOST_WARN_CHANGE="If the local host address changes after setting, please update it again!"
