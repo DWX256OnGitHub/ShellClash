@@ -5,6 +5,7 @@
 __IS_MODULE_USERGUIDE_LOADED=1
 
 . "$CRASHDIR"/libs/check_dir_avail.sh
+. "$CRASHDIR"/libs/proxy_auth.sh
 
 select_lang() {
 	line_break
@@ -34,7 +35,8 @@ forwhat() {
 
         content_line "1) \033[32m$UG_OPTION_1\033[0m"
         content_line "2) \033[36m$UG_OPTION_2\033[0m"
-        [ -s "$CRASHDIR"/configs.tar.gz ] && content_line "3) \033[33m$UG_OPTION_3\033[0m"
+        content_line "3) \033[35m$UG_OPTION_3\033[0m"
+        [ -s "$CRASHDIR"/configs.tar.gz ] && content_line "4) \033[33m$UG_OPTION_4\033[0m"
         separator_line "="
         read -r -p "$COMMON_INPUT> " num
         case "$num" in
@@ -98,6 +100,38 @@ forwhat() {
             break
             ;;
         3)
+            # 应用代理服务器模式：仅提供代理端口，不接管系统或局域网流量
+            [ -z "$crashcore" ] && crashcore=meta
+            setconfig crashcore "$crashcore"
+            setconfig redir_mod ''
+            setconfig firewall_area '4'
+            setconfig cn_ip_route OFF
+            setconfig ipv6_redir OFF
+            setconfig common_ports OFF
+            setconfig vm_redir OFF
+            # 启用代理账号与面板访问密码
+            if [ -z "$authentication" ]; then
+                authentication=$(auth_gen_account)
+                auth_save
+                auth_notice="$UG_PURE_AUTH_NEW \033[36m$authentication\033[0m"
+            else
+                auth_notice="$UG_PURE_AUTH_SET"
+            fi
+            if [ -z "$secret" ]; then
+                secret=$(auth_gen_token 16)
+                setconfig secret "'$secret'"
+                secret_notice="$UG_PURE_SECRET_NEW \033[36m$secret\033[0m"
+            else
+                secret_notice="$UG_PURE_SECRET_SET"
+            fi
+            msg_alert -t 4 "\033[32m$UG_PURE_OK\033[0m" \
+                "$UG_PURE_TIP" \
+                "$UG_PURE_PORT \033[36m$mix_port\033[0m" \
+                "$auth_notice" \
+                "$secret_notice"
+            break
+            ;;
+        4)
             tar -zxf "$CRASHDIR"/configs.tar.gz -C "$CRASHDIR"/configs
             msg_alert "\033[32m$UG_RESTORE_OK\033[0m"
             line_break

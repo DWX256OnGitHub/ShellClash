@@ -5,6 +5,7 @@
 __IS_MODULE_2_SETTINGS_LOADED=1
 
 load_lang 2_settings
+. "$CRASHDIR"/libs/proxy_auth.sh
 
 # 功能设置
 settings() {
@@ -430,11 +431,94 @@ inputport() {
     return 0
 }
 
+proxy_auth_menu() {
+    while true; do
+        . "$CFG_PATH" >/dev/null 2>&1
+        comp_box "\033[30;47m$AUTH_MENU_TITLE\033[0m" \
+            "$AUTH_MENU_DESC"
+        if [ -n "$authentication" ]; then
+            auth_pairs | awk -F ':' '{ printf "%d) %s:******\n", NR, $1 }' | while IFS= read -r auth_line; do
+                content_line "$auth_line"
+            done
+        else
+            content_line "\033[33m$AUTH_MENU_EMPTY\033[0m"
+        fi
+        btm_box "a) $AUTH_MENU_ADD" \
+            "d) $AUTH_MENU_DEL" \
+            "r) $AUTH_MENU_RANDOM" \
+            "v) $AUTH_MENU_VIEW" \
+            "" \
+            "0) $COMMON_BACK"
+        read -r -p "$COMMON_INPUT> " num
+        case "$num" in
+        "" | 0)
+            break
+            ;;
+        a | A)
+            comp_box "$AUTH_MENU_ADD_DESC" \
+                "$ADV_AUTH_FORMAT_DESC" \
+                "$ADV_AUTH_WARN"
+            read -r -p "$ADV_AUTH_INPUT> " input
+            [ -z "$input" ] && continue
+            if auth_add_pair "$input"; then
+                auth_save
+                msg_alert "\033[32m$COMMON_SUCCESS\033[0m"
+            else
+                msg_alert "\033[31m$ADV_AUTH_INVALID\033[0m"
+            fi
+            ;;
+        v | V)
+            if [ -z "$authentication" ]; then
+                msg_alert "\033[33m$AUTH_MENU_EMPTY\033[0m"
+                continue
+            fi
+            comp_box "\033[31m$AUTH_MENU_VIEW_TITLE\033[0m"
+            auth_pairs | awk -F ':' '{ printf "%d) %s:%s\n", NR, $1, substr($0, length($1) + 2) }' | while IFS= read -r auth_line; do
+                content_line "$auth_line"
+            done
+            btm_box "$SET_TIPS_ENTER_BACK"
+            read -r -p "> " res
+            continue
+            ;;
+        d | D)
+            if [ -z "$authentication" ]; then
+                msg_alert "\033[33m$AUTH_MENU_EMPTY\033[0m"
+                continue
+            fi
+            comp_box "$AUTH_MENU_DEL_DESC"
+            read -r -p "$AUTH_MENU_DEL_INPUT> " input
+            [ -z "$input" ] && continue
+            if ! auth_has_user "$input"; then
+                msg_alert "\033[31m$AUTH_MENU_DEL_NONE\033[0m"
+                continue
+            fi
+            if [ "$firewall_area" = "4" ] && [ "$(auth_count)" -le 1 ]; then
+                msg_alert "\033[31m$AUTH_MENU_DEL_LAST_LOCK\033[0m"
+                continue
+            fi
+            auth_del_user "$input"
+            auth_save
+            msg_alert "\033[32m$AUTH_MENU_DEL_OK\033[0m"
+            ;;
+        r | R)
+            input=$(auth_gen_account)
+            auth_add_pair "$input"
+            auth_save
+            msg_alert -t 5 "\033[32m$AUTH_MENU_RANDOM_OK\033[0m" \
+                "\033[36m$input\033[0m"
+            ;;
+        *)
+            errornum
+            ;;
+        esac
+    done
+}
+
 # 端口设置
 set_adv_config() {
     while true; do
         . "$CFG_PATH" >/dev/null
-        [ -z "$secret" ] && secret="$COMMON_UNSET"
+        [ -z "$secret" ] && secret_dsc="$COMMON_UNSET" || secret_dsc="******"
         [ -z "$table" ] && table=100
         [ -z "$authentication" ] && auth="$COMMON_UNSET" || auth="******"
         comp_box "1) $ADV_HTTP_PORT：\t\033[36m$mix_port\033[0m" \
@@ -442,7 +526,7 @@ set_adv_config() {
             "3) $ADV_REDIR_PORT：\t\033[36m$redir_port,$((redir_port + 1))\033[0m" \
             "4) $ADV_DNS_PORT：\t\t\033[36m$dns_port\033[0m" \
             "5) $ADV_PANEL_PORT：\t\t\033[36m$db_port\033[0m" \
-            "6) $ADV_PANEL_PASS：\t\t\033[36m$secret\033[0m" \
+            "6) $ADV_PANEL_PASS：\t\t\033[36m$secret_dsc\033[0m" \
             "8) $ADV_HOST：\t\033[36m$host\033[0m" \
             "9) $ADV_TABLE：\t\t\033[36m$table,$((table + 1))\033[0m" \
             "" \
@@ -462,27 +546,7 @@ set_adv_config() {
             fi
             ;;
         2)
-            comp_box "$ADV_AUTH_FORMAT_DESC" \
-                "$ADV_AUTH_WARN" \
-                "$ADV_AUTH_REMOVE_HINT"
-            read -r -p "$ADV_AUTH_INPUT> " input
-            if [ "$input" = "0" ]; then
-                authentication=""
-                setconfig authentication
-                msg_alert "\033[32m$ADV_AUTH_REMOVED\033[0m"
-            else
-                if [ "$local_proxy" = "ON" ] && [ "$local_type" = "$LOCAL_TYPE_ENV" ]; then
-                    msg_alert "\033[33m$ADV_AUTH_ENV_CONFLICT\033[0m"
-                else
-                    authentication=$(echo "$input" | grep :)
-                    if [ -n "$authentication" ]; then
-                        setconfig authentication "'$authentication'"
-                        msg_alert "\033[32m$COMMON_SUCCESS\033[0m"
-                    else
-                        msg_alert "\033[31m$ADV_AUTH_INVALID\033[0m"
-                    fi
-                fi
-            fi
+            proxy_auth_menu
             ;;
         3)
             xport=redir_port
@@ -512,16 +576,37 @@ set_adv_config() {
             fi
             ;;
         6)
-            line_break
-            read -r -p "$ADV_PANEL_PASS_INPUT> " secret
-            if [ -n "$secret" ]; then
-                [ "$secret" = "0" ] && secret=""
-                if setconfig secret "$secret"; then
+            comp_box "$ADV_PANEL_PASS_HINT"
+            read -r -p "$ADV_PANEL_PASS_INPUT> " input
+            case "$input" in
+            "")
+                continue
+                ;;
+            r | R)
+                secret=$(auth_gen_token 16)
+                setconfig secret "'$secret'"
+                msg_alert -t 5 "\033[32m$ADV_PANEL_PASS_RANDOM\033[0m" \
+                    "\033[36m$secret\033[0m"
+                ;;
+            0)
+                if [ "$firewall_area" = "4" ]; then
+                    msg_alert "\033[31m$ADV_PANEL_PASS_REQUIRED\033[0m"
+                else
+                    secret=""
+                    setconfig secret
+                    msg_alert "\033[32m$ADV_PANEL_PASS_REMOVED\033[0m"
+                fi
+                ;;
+            *)
+                if auth_token_valid "$input"; then
+                    secret=$input
+                    setconfig secret "'$secret'"
                     common_success
                 else
-                    common_failed
+                    msg_alert "\033[31m$ADV_PANEL_PASS_INVALID\033[0m"
                 fi
-            fi
+                ;;
+            esac
             ;;
         8)
             comp_box "\033[33m$ADV_HOST_WARN_LAN\033[0m" \

@@ -46,8 +46,9 @@ webget() (
         fi
         # curl 特殊版本兼容
         auth_arg=""
-        if curl --version | grep -q '^curl 8.' && ckcmd base64; then
-            auth_b64=$(printf '%s' "$authentication" | base64)
+        auth_pair=$(auth_first)
+        if curl --version | grep -q '^curl 8.' && ckcmd base64 && [ -n "$auth_pair" ]; then
+            auth_b64=$(printf '%s' "$auth_pair" | base64)
             [ -n "$auth_b64" ] && auth_arg="--proxy-header Proxy-Authorization:Basic $auth_b64"
         fi
         if [ -n "$fsize_raw" ] && [ "$fsize_raw" -gt 204800 ]; then

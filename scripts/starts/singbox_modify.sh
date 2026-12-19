@@ -1,6 +1,10 @@
 #!/bin/sh
 # Copyright (C) Juewuy
 
+if [ -n "$CRASHDIR" ] && [ -f "$CRASHDIR"/libs/proxy_auth.sh ]; then
+    . "$CRASHDIR"/libs/proxy_auth.sh
+fi
+
 #修饰singbox配置文件
 
 parse_singbox_dns() { #dns转换工具
@@ -296,10 +300,10 @@ EOF
 }
 
 gen_inbounds() { #生成inbounds.json
+    userpass=''
     [ -n "$authentication" ] && {
-        username=$(echo $authentication | awk -F ':' '{print $1}') #混合端口账号密码
-        password=$(echo $authentication | awk -F ':' '{print $2}')
-        userpass='"users": [{ "username": "'$username'", "password": "'$password'" }], '
+        auth_users=$(auth_singbox_users)
+        [ -n "$auth_users" ] && userpass="\"users\": [ $auth_users ],"
     }
     cat >"$TMPDIR"/jsons/inbounds.json <<EOF
 {
@@ -382,6 +386,7 @@ EOF
 
 gen_experimental() { #生成experimental.json
     [ "$crashcore" = "singboxr" ] && urltest_unified_delay=',"urltest_unified_delay": true'
+    secret_json=$(printf '%s' "$secret" | sed 's/\\/\\\\/g; s/"/\\"/g')
     cat >"$TMPDIR"/jsons/experimental.json <<EOF
 {
   "experimental": {
@@ -389,7 +394,7 @@ gen_experimental() { #生成experimental.json
       "external_controller": "0.0.0.0:$db_port",
       "external_ui": "ui",
       "external_ui_download_url": "$external_ui_url",
-      "secret": "$secret",
+      "secret": "$secret_json",
       "default_mode": "Rule"
     }$urltest_unified_delay
   }

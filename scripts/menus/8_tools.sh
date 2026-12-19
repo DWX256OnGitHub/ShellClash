@@ -5,6 +5,7 @@
 __IS_MODULE_8_TOOLS_LOADED=1
 
 . "$CRASHDIR"/libs/logger.sh
+. "$CRASHDIR"/libs/proxy_auth.sh
 . "$CRASHDIR"/libs/web_get_bin.sh
 load_lang 8_tools
 
@@ -662,12 +663,16 @@ testcommand() {
         5)
             echo "$crashcore" | grep -q 'singbox' && config_path="$CRASHDIR"/jsons/config.json || config_path="$CRASHDIR"/yamls/config.yaml
             line_break
-            sed -n '1,40p' "$config_path"
+            sed -n '1,40p' "$config_path" |
+                sed 's/^secret:.*/secret: "******"/; s/^authentication:.*/authentication: ["******"]/' |
+                sed 's/"secret": "[^"]*"/"secret": "******"/g; s/"password": "[^"]*"/"password": "******"/g'
             ;;
         6)
             comp_box "\033[33m$TOOLS_PROXY_NOTE\033[0m"
+            auth_pair=$(auth_first)
+            [ -n "$auth_pair" ] && proxy_auth="${auth_pair}@" || proxy_auth=""
             delay=$(
-                curl -kx ${authentication}@127.0.0.1:$mix_port -o /dev/null -s -w '%{time_starttransfer}' 'https://google.tw' &
+                curl -kx ${proxy_auth}127.0.0.1:$mix_port -o /dev/null -s -w '%{time_starttransfer}' 'https://google.tw' &
                 {
                     sleep 3
                     kill $! >/dev/null 2>&1 &

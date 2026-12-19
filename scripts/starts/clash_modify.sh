@@ -1,6 +1,10 @@
 #!/bin/sh
 # Copyright (C) Juewuy
 
+if [ -n "$CRASHDIR" ] && [ -f "$CRASHDIR"/libs/proxy_auth.sh ]; then
+    . "$CRASHDIR"/libs/proxy_auth.sh
+fi
+
 prepare_clash_base_config() {
     ##########需要变更的配置###########
     [ "$ipv6_dns" != "OFF" ] && dns_v6='true' || dns_v6='false'
@@ -92,20 +96,28 @@ EOF
 }
 
 generate_set_and_hosts_yaml() {
+    #生成认证与面板密码配置
+    auth_yaml=$(auth_yaml_flow)
+    [ -n "$auth_yaml" ] && auth_yaml="authentication: [$auth_yaml]"
+    if [ -n "$secret" ]; then
+        secret_yaml="secret: \"$(printf '%s' "$secret" | sed 's/\\/\\\\/g; s/"/\\"/g')\""
+    else
+        secret_yaml='secret: ""'
+    fi
     #生成set.yaml
     cat >"$TMPDIR"/set.yaml <<EOF
 mixed-port: $mix_port
 redir-port: $redir_port
 tproxy-port: $tproxy_port
-authentication: ["$authentication"]
+$auth_yaml
 allow-lan: true
 mode: Rule
 log-level: info
 ipv6: true
-external-controller: :$db_port
+external-controller: 0.0.0.0:$db_port
 external-ui: ui
 external-ui-url: "$external_ui_url"
-secret: $secret
+$secret_yaml
 $tun
 $exper
 $sniffer_set
