@@ -983,7 +983,7 @@ setdb() {
             ;;
         2)
             db_type=meta_xd
-            setconfig external_ui_url "https://raw.githubusercontent.com/DWX256OnGitHub/ShellClash/dev/bin/dashboard/meta_xd.tar.gz"
+            setconfig external_ui_url "https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/bin/dashboard/meta_xd.tar.gz"
             dbdir
             ;;
         3)
