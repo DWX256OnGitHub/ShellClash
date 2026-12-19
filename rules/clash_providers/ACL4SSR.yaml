@@ -27,119 +27,134 @@ proxy-groups:
 
 #规则提供者
 rule-providers:
-  ads:
+  LocalAreaNetwork:
     type: http
-    format: mrs
+    format: text
     interval: 86400
-    behavior: domain
+    behavior: classical
     proxy: DIRECT
-    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/ads.mrs"
-  private:
+    url: "https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/rules/ACL4SSR/Clash/LocalAreaNetwork.list"
+  BanAD:
     type: http
-    format: mrs
+    format: text
     interval: 86400
-    behavior: domain
+    behavior: classical
     proxy: DIRECT
-    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/private.mrs"
-  privateip:
+    url: "https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/rules/ACL4SSR/Clash/BanAD.list"
+  BanProgramAD:
     type: http
-    format: mrs
+    format: text
     interval: 86400
-    behavior: ipcidr
+    behavior: classical
     proxy: DIRECT
-    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/privateip.mrs"
-  google-cn:
+    url: "https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/rules/ACL4SSR/Clash/BanProgramAD.list"
+  GoogleFCM:
     type: http
-    format: mrs
+    format: text
     interval: 86400
-    behavior: domain
+    behavior: classical
     proxy: DIRECT
-    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/google-cn.mrs"
-  googlefcm:
+    url: "https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/rules/ACL4SSR/Clash/Ruleset/GoogleFCM.list"
+  GoogleCN:
     type: http
-    format: mrs
+    format: text
     interval: 86400
-    behavior: domain
+    behavior: classical
     proxy: DIRECT
-    url: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/googlefcm.mrs"
-  netflix:
+    url: "https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/rules/ACL4SSR/Clash/GoogleCN.list"
+  Netflix:
     type: http
-    format: mrs
+    format: text
     interval: 86400
-    behavior: domain
+    behavior: classical
     proxy: DIRECT
-    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/netflix.mrs"
-  media:
+    url: "https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/rules/ACL4SSR/Clash/Ruleset/Netflix.list"
+  DisneyPlus:
     type: http
-    format: mrs
+    format: text
     interval: 86400
-    behavior: domain
+    behavior: classical
     proxy: DIRECT
-    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/media.mrs"
-  ai:
+    url: "https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/rules/ACL4SSR/Clash/Ruleset/DisneyPlus.list"
+  AI:
     type: http
-    format: mrs
+    format: text
     interval: 86400
-    behavior: domain
+    behavior: classical
     proxy: DIRECT
-    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/ai.mrs"
-  microsoft-cn:
+    url: "https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/rules/ACL4SSR/Clash/Ruleset/AI.list"
+  Microsoft:
     type: http
-    format: mrs
+    format: text
     interval: 86400
-    behavior: domain
+    behavior: classical
     proxy: DIRECT
-    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/microsoft-cn.mrs"
-  apple-cn:
+    url: "https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/rules/ACL4SSR/Clash/Microsoft.list"
+  Apple:
     type: http
-    format: mrs
+    format: text
     interval: 86400
-    behavior: domain
+    behavior: classical
     proxy: DIRECT
-    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/apple-cn.mrs"
-  telegramip:
+    url: "https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/rules/ACL4SSR/Clash/Apple.list"
+  Telegram:
     type: http
-    format: mrs
+    format: text
     interval: 86400
-    behavior: ipcidr
+    behavior: classical
     proxy: DIRECT
-    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/telegramip.mrs"
-  proxy:
+    url: "https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/rules/ACL4SSR/Clash/Telegram.list"
+  ProxyMedia:
     type: http
-    format: mrs
+    format: text
     interval: 86400
-    behavior: domain
+    behavior: classical
     proxy: DIRECT
-    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/proxy.mrs"
-  cn:
+    url: "https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/rules/ACL4SSR/Clash/ProxyMedia.list"
+  ProxyLite:
     type: http
-    format: mrs
+    format: text
     interval: 86400
-    behavior: domain
+    behavior: classical
     proxy: DIRECT
-    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/cn.mrs"
-  cnip:
+    url: "https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/rules/ACL4SSR/Clash/ProxyLite.list"
+  ChinaDomain:
     type: http
-    format: mrs
+    format: text
     interval: 86400
-    behavior: ipcidr
+    behavior: classical
     proxy: DIRECT
-    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/cnip.mrs"
-
+    url: "https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/rules/ACL4SSR/Clash/ChinaDomain.list"
+  ChinaIpV6:
+    type: http
+    format: text
+    interval: 86400
+    behavior: classical
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/rules/ACL4SSR/Clash/ChinaIpV6.list"
+  ChinaIp:
+    type: http
+    format: text
+    interval: 86400
+    behavior: classical
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/rules/ACL4SSR/Clash/ChinaIp.list"
 #规则
 rules:
-  - RULE-SET,privateip,🎯 全球直连,no-resolve
-  - RULE-SET,private,🎯 全球直连
-  - RULE-SET,ads,🛑 广告拦截
-  - RULE-SET,google-cn,🎯 全球直连
-  - RULE-SET,googlefcm,📢 谷歌FCM
-  - RULE-SET,netflix,🎥 NETFLIX
-  - RULE-SET,media,🌍 国外媒体
-  - RULE-SET,ai,🤖 人工智能
-  - RULE-SET,microsoft-cn,Ⓜ️ 微软服务
-  - RULE-SET,apple-cn,🍎 苹果服务
-  - RULE-SET,telegramip,📲 电报消息,no-resolve
-  - RULE-SET,proxy,🚀 节点选择
-  - RULE-SET,cn,🎯 全球直连
-  - RULE-SET,cnip,🎯 全球直连,no-resolve
+  - RULE-SET,LocalAreaNetwork,🎯 全球直连
+  - RULE-SET,BanAD,🛑 广告拦截
+  - RULE-SET,BanProgramAD,🛑 广告拦截
+  - RULE-SET,GoogleFCM,📢 谷歌FCM
+  - RULE-SET,GoogleCN,🎯 全球直连
+  - RULE-SET,Netflix,🎥 NETFLIX
+  - RULE-SET,DisneyPlus,🎥 DisneyP
+  - RULE-SET,AI,🤖 人工智能
+  - RULE-SET,Microsoft,Ⓜ️ 微软服务
+  - RULE-SET,Apple,🍎 苹果服务
+  - RULE-SET,Telegram,📲 电报消息
+  - RULE-SET,ProxyMedia,🌍 国外媒体
+  - RULE-SET,ProxyLite,🚀 节点选择
+  - RULE-SET,ChinaDomain,🎯 全球直连
+  - RULE-SET,ChinaIpV6,🎯 全球直连,no-resolve
+  - RULE-SET,ChinaIp,🎯 全球直连,no-resolve
   - MATCH,🐟 漏网之鱼
