@@ -86,6 +86,10 @@ gateway() {
 set_fw_wan() {
     while true; do
         [ -z "$fw_wan" ] && fw_wan=ON
+        proxy_panel_on=ON
+        for p in "$mix_port" "$db_port"; do
+            echo ",$fw_wan_ports," | grep -q ",$p," || proxy_panel_on=OFF
+        done
         line_break
         separator_line "="
         content_line "\033[31m$GW_WARN\033[0m$GW_FW_VPS_HINT"
@@ -99,6 +103,7 @@ set_fw_wan() {
             "2) $GW_FW_ADD_PORT" \
             "3) $GW_FW_REMOVE_PORT" \
             "4) $GW_FW_CLEAR_PORTS" \
+            "5) $GW_FW_ALLOW_PROXY_PANEL\t\033[36m$proxy_panel_on\033[0m" \
             "" \
             "0) $COMMON_BACK"
         read -r -p "$COMMON_INPUT> " num
@@ -170,6 +175,26 @@ set_fw_wan() {
             fw_wan_ports=''
             setconfig fw_wan_ports
             msg_alert "\033[32m$GW_OK\033[0m"
+            ;;
+        5)
+            if [ "$proxy_panel_on" = ON ]; then
+                fw_wan_ports=$(echo ",$fw_wan_ports," | sed "s/,$mix_port,/,/g; s/,$db_port,/,/g; s/^,//; s/,$//")
+                setconfig fw_wan_ports "$fw_wan_ports"
+                msg_alert "\033[32m$GW_OK\033[0m"
+            else
+                for p in "$mix_port" "$db_port"; do
+                    echo ",$fw_wan_ports," | grep -q ",$p," || {
+                        [ -n "$fw_wan_ports" ] && fw_wan_ports="$fw_wan_ports,$p" || fw_wan_ports="$p"
+                    }
+                done
+                setconfig fw_wan_ports "$fw_wan_ports"
+                if [ "$fw_wan" = OFF ]; then
+                    fw_wan=ON
+                    setconfig fw_wan "$fw_wan"
+                fi
+                msg_alert "\033[32m$GW_OK\033[0m" \
+                    "$GW_FW_PROXY_PANEL_ON_HINT"
+            fi
             ;;
         *)
             errornum
