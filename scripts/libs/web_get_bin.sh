@@ -24,7 +24,7 @@ bin_url_from_list() {
 }
 
 get_bin() { #专用于项目内部文件的下载
-    default_url="https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev"
+    default_url="https://cdn.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev"
     bin_base=''
     if [ -n "$url_id" ] && bin_base=$(bin_url_from_list "$url_id"); then
         bin_base=$(printf '%s' "$bin_base" | sed 's#@[^/]*$##; s#/*$##')
@@ -38,14 +38,20 @@ get_bin() { #专用于项目内部文件的下载
         bin_url="${update_url%/}/$2"
     fi
     bin_url_valid "$bin_url" || bin_url="$default_url/$2"
+    configured_url="$bin_url"
+    case "$bin_url" in
+        *testingcf.jsdelivr.net*)
+            bin_url=$(printf '%s' "$bin_url" | sed 's#testingcf\.jsdelivr\.net#cdn.jsdelivr.net#')
+            ;;
+    esac
     webget "$1" "$bin_url" "$3" "$4" "$5" "$6" && return 0
     case "$bin_url" in
-        "$default_url"/*) return 1 ;;
+        "$default_url"/*) [ "$configured_url" = "$bin_url" ] && return 1 ;;
     esac
     # 配置的安装源下载失败时改用内置镜像重试
     for mirror in \
-        "https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/$2" \
         "https://cdn.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/$2" \
+        "https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/$2" \
         "https://raw.githubusercontent.com/DWX256OnGitHub/ShellClash/dev/$2"; do
         [ "$mirror" = "$bin_url" ] && continue
         webget "$1" "$mirror" "$3" "$4" "$5" "$6" && return 0

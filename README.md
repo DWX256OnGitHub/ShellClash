@@ -58,9 +58,9 @@ This repository currently maintains the `dev` branch. Use any of the following a
 
 | Mirror | `url` |
 | :--- | :--- |
-| jsDelivr (Cloudflare, recommended) | `https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev` |
+| jsDelivr (CDN, recommended) | `https://cdn.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev` |
 | jsDelivr (Fastly) | `https://fastly.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev` |
-| jsDelivr (CDN) | `https://cdn.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev` |
+| jsDelivr (Cloudflare China mirror) | `https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev` |
 | jsDelivr (China node) | `https://jsd.onmicrosoft.cn/gh/DWX256OnGitHub/ShellClash@dev` |
 | gh-proxy | `https://gh-proxy.com/https://raw.githubusercontent.com/DWX256OnGitHub/ShellClash/dev` |
 | ghproxy.imciel | `https://ghproxy.imciel.com/https://raw.githubusercontent.com/DWX256OnGitHub/ShellClash/dev` |
@@ -77,13 +77,13 @@ This repository currently maintains the `dev` branch. Use any of the following a
 
 **Via curl:**
 ```sh
-export url='https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev'
+export url='https://cdn.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev'
 bash -c "$(curl -kfsSl $url/install_en.sh)" && . /etc/profile &> /dev/null
 ```
 
 **Via wget:**
 ```sh
-export url='https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev'
+export url='https://cdn.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev'
 wget -q --no-check-certificate -O /tmp/install.sh $url/install_en.sh \
   && bash /tmp/install.sh \
   && . /etc/profile &> /dev/null
@@ -113,7 +113,7 @@ wget -q --no-check-certificate -O /tmp/install.sh $url/install_en.sh \
 # Install necessary dependencies
 apk add --no-cache wget openrc ca-certificates tzdata nftables iproute2 dcron
 # Execute installation command
-export url='https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev'
+export url='https://cdn.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev'
 wget -q --no-check-certificate -O /tmp/install.sh $url/install_en.sh \
   && sh /tmp/install.sh \
   && . /etc/profile &> /dev/null

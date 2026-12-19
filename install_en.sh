@@ -8,7 +8,7 @@ echo "**                             by  Juewuy    **"
 echo "***********************************************"
 
 language=en
-[ -z "$url" ] && url="https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev"
+[ -z "$url" ] && url="https://cdn.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev"
 
 # Internal Tools
 cecho() {

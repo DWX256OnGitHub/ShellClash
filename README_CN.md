@@ -58,9 +58,9 @@ ShellCrash 旨在兼容绝大多数基于 Linux 内核的网络设备：
 
 | 镜像源 | `url` |
 | :--- | :--- |
-| jsDelivr（Cloudflare，推荐） | `https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev` |
+| jsDelivr（CDN，推荐） | `https://cdn.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev` |
 | jsDelivr（Fastly） | `https://fastly.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev` |
-| jsDelivr（CDN） | `https://cdn.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev` |
+| jsDelivr（Cloudflare 国内节点） | `https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev` |
 | jsDelivr（国内节点） | `https://jsd.onmicrosoft.cn/gh/DWX256OnGitHub/ShellClash@dev` |
 | gh-proxy 加速 | `https://gh-proxy.com/https://raw.githubusercontent.com/DWX256OnGitHub/ShellClash/dev` |
 | ghproxy.imciel 加速 | `https://ghproxy.imciel.com/https://raw.githubusercontent.com/DWX256OnGitHub/ShellClash/dev` |
@@ -77,13 +77,13 @@ ShellCrash 旨在兼容绝大多数基于 Linux 内核的网络设备：
 
 **使用 curl：**
 ```sh
-export url='https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev'
+export url='https://cdn.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev'
 bash -c "$(curl -kfsSl $url/install.sh)" && . /etc/profile &> /dev/null
 ```
 
 **使用 wget：**
 ```sh
-export url='https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev'
+export url='https://cdn.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev'
 wget -q --no-check-certificate -O /tmp/install.sh $url/install.sh \
   && bash /tmp/install.sh \
   && . /etc/profile &> /dev/null
@@ -114,7 +114,7 @@ wget -q --no-check-certificate -O /tmp/install.sh $url/install.sh \
 apk add --no-cache wget openrc ca-certificates tzdata nftables iproute2 dcron
 
 # 执行安装命令
-export url='https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev'
+export url='https://cdn.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev'
 wget -q --no-check-certificate -O /tmp/install.sh $url/install.sh \
   && sh /tmp/install.sh \
   && . /etc/profile &> /dev/null
