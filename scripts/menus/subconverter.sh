@@ -10,6 +10,9 @@ __IS_MODULE_SUBCONVERTER=1
 load_lang subconverter
 
 LISTFILE="$CRASHDIR"/configs/servers_"$i18n".list
+rule_total=$(grep -acE '^5' "$LISTFILE" 2>/dev/null)
+case "$rule_link" in ''|*[!0-9]*) rule_link=1 ;; esac
+[ "$rule_link" -ge 1 ] && [ "$rule_link" -le "${rule_total:-1}" ] || rule_link=1
 
 # Subconverter在线订阅转换
 subconverter() {

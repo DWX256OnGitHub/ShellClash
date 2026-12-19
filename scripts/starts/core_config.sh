@@ -29,6 +29,9 @@ gen_ua(){  #自动生成ua
 }
 get_core_config() { #下载内核配置文件
     [ -z "$rule_link" ] && rule_link=1
+    rule_total=$(grep -acE '^5' "$CRASHDIR"/configs/servers_${i18n}.list 2>/dev/null)
+    case "$rule_link" in ''|*[!0-9]*) rule_link=1 ;; esac
+    [ "$rule_link" -ge 1 ] && [ "$rule_link" -le "${rule_total:-1}" ] || rule_link=1
     [ -z "$server_link" ] || [ $server_link -gt $(grep -aE '^4' "$CRASHDIR"/configs/servers_${i18n}.list | wc -l) ] && server_link=1
     Server=$(grep -aE '^3|^4' "$CRASHDIR"/configs/servers_${i18n}.list | sed -n ""$server_link"p" | awk '{print $3}')
     Server_ua=$(grep -aE '^4' "$CRASHDIR"/configs/servers_${i18n}.list | sed -n ""$server_link"p" | awk '{print $4}')

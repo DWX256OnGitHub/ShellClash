@@ -11,6 +11,9 @@ load_lang override
 override() {
     while true; do
         [ -z "$rule_link" ] && rule_link=1
+        rule_total=$(grep -acE '^5' "$CRASHDIR"/configs/servers_${i18n}.list 2>/dev/null)
+        case "$rule_link" in ''|*[!0-9]*) rule_link=1 ;; esac
+        [ "$rule_link" -ge 1 ] && [ "$rule_link" -le "${rule_total:-1}" ] || rule_link=1
         [ -z "$server_link" ] && server_link=1
         comp_box "\033[30;47m $OVR_TITLE\033[0m"
         content_line "$OVR_MENU_2"
