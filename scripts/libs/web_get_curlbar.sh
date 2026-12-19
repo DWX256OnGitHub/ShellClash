@@ -15,10 +15,14 @@ curl_fsize(){ # 获取文件大小
 }
 
 execute_curl(){ # 手搓curl进度条
-    local path="$1" target_url="$2" total_size="$3" extra_args="$4"
+    local path="$1" target_url="$2" total_size="$3" extra_args="$4" auth_header="$5"
     rm -f /tmp/webget_res
     # 后台静默下载，状态码写入临时文件
-    curl $extra_args -s -L -w '%{http_code}' "$target_url" -o "$path" > /tmp/webget_res &
+    if [ -n "$auth_header" ]; then
+        curl $extra_args --proxy-header "$auth_header" -s -L -w '%{http_code}' "$target_url" -o "$path" > /tmp/webget_res &
+    else
+        curl $extra_args -s -L -w '%{http_code}' "$target_url" -o "$path" > /tmp/webget_res &
+    fi
     local pid=$!
     
     # 循环监控

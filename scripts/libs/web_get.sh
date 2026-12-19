@@ -57,16 +57,22 @@ webget() (
             certificate='-k'
         fi
         # curl 特殊版本兼容
-        auth_arg=""
+        auth_header=""
         auth_pair=$(auth_first)
         if curl --version | grep -q '^curl 8.' && ckcmd base64 && [ -n "$auth_pair" ]; then
-            auth_b64=$(printf '%s' "$auth_pair" | base64)
-            [ -n "$auth_b64" ] && auth_arg="--proxy-header Proxy-Authorization:Basic $auth_b64"
+            auth_b64=$(printf '%s' "$auth_pair" | base64 | tr -d '\r\n')
+            [ -n "$auth_b64" ] && auth_header="Proxy-Authorization: Basic $auth_b64"
         fi
         if [ -n "$fsize_raw" ] && [ "$fsize_raw" -gt 204800 ]; then
-            result=$(execute_curl "$1" "$url" "$fsize_raw" "$agent $auth_arg $redirect $certificate")
+            if [ -n "$auth_header" ]; then
+                result=$(execute_curl "$1" "$url" "$fsize_raw" "$agent $redirect $certificate" "$auth_header")
+            else
+                result=$(execute_curl "$1" "$url" "$fsize_raw" "$agent $redirect $certificate")
+            fi
+        elif [ -n "$auth_header" ]; then
+            result=$(curl $agent --proxy-header "$auth_header" -w '%{http_code}' --connect-timeout 3 $progress $redirect $certificate -o "$1" "$url")
         else
-            result=$(curl $agent $auth_arg -w '%{http_code}' --connect-timeout 3 $progress $redirect $certificate -o "$1" "$url")
+            result=$(curl $agent -w '%{http_code}' --connect-timeout 3 $progress $redirect $certificate -o "$1" "$url")
         fi
         rc=$?
         #传输中断时状态码仍可能是200，须同时检查curl退出码
