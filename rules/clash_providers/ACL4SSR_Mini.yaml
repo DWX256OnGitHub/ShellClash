@@ -1,0 +1,93 @@
+#ACL4SSR 精简规则（Mini）for mihomo
+
+#代理组
+proxy-groups:
+  - {name: 🚀 节点选择, type: select, proxies: [♻️ 自动选择, 🔯 故障转移, 📺 省流节点, 👍 高级节点, {providers_tags}, 🎯 全球直连, DIRECT]}
+  - {name: ♻️ 自动选择, type: url-test, interval: 600, tolerance: 50, include-all: true, exclude-filter: "(?i)(剩余|重置|到期|过期|失联|官网|流量|客服|http|www|时间)"}
+  - {name: 🔯 故障转移, type: fallback, interval: 600, include-all: true, hidden: true, exclude-filter: "(?i)(剩余|重置|到期|过期|失联|官网|流量|客服|http|www|时间)"}
+  - {name: 🛑 广告拦截, type: select, proxies: [DIRECT, REJECT]}
+  - {name: 🤖 人工智能, type: select, proxies: [♻️ 自动选择, 🚀 节点选择, 🎯 全球直连, DIRECT]}
+  - {name: 🎥 流媒体解锁, type: select, proxies: [♻️ 自动选择, 🚀 节点选择, 🎯 全球直连, DIRECT]}
+  - {name: 📺 省流节点, type: url-test, interval: 600, tolerance: 50, include-all: true, filter: "(?i)(0\\.[1-6]|低倍率|省流|大流量|公益|免费|闲时|Low)"}
+  - {name: 👍 高级节点, type: url-test, interval: 600, tolerance: 50, include-all: true, filter: "(?i)(专线|专用|高级|直连|急速|高速|高倍率|IEPL|IPLC|AIA|CTM|CC|AC)"}
+  - {name: 🎯 全球直连, type: select, proxies: [DIRECT, 🚀 节点选择, ♻️ 自动选择]}
+  - {name: 🐟 漏网之鱼, type: select, proxies: [🚀 节点选择, ♻️ 自动选择, 📺 省流节点, DIRECT]}
+
+#规则提供者
+rule-providers:
+  ads:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: domain
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/ads.mrs"
+  private:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: domain
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/private.mrs"
+  privateip:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: ipcidr
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/privateip.mrs"
+  google-cn:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: domain
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/google-cn.mrs"
+  media:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: domain
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/media.mrs"
+  ai:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: domain
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/ai.mrs"
+  proxy:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: domain
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/proxy.mrs"
+  cn:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: domain
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/cn.mrs"
+  cnip:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: ipcidr
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/cnip.mrs"
+
+#规则
+rules:
+  - RULE-SET,privateip,🎯 全球直连,no-resolve
+  - RULE-SET,private,🎯 全球直连
+  - RULE-SET,ads,🛑 广告拦截
+  - RULE-SET,google-cn,🎯 全球直连
+  - RULE-SET,media,🎥 流媒体解锁
+  - RULE-SET,ai,🤖 人工智能
+  - RULE-SET,proxy,🚀 节点选择
+  - RULE-SET,cn,🎯 全球直连
+  - RULE-SET,cnip,🎯 全球直连,no-resolve
+  - MATCH,🐟 漏网之鱼
