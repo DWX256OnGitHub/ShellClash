@@ -7,6 +7,6 @@
 402 ... https://api.v1.mk diyua
 403 ... https://url.v1.mk diyua
 
-501 ACL4SSR https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/rules/ShellClash.ini (推荐)
-502 ACL4SSR_Mini https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/rules/ShellClash_Mini.ini (推荐)
-503 ACL4SSR_Full https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/rules/ShellClash_Full.ini
+501 ACL4SSR_Online https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/rules/ACL4SSR/Clash/config/ACL4SSR_Online.ini (推荐)
+502 ACL4SSR_Online_Full https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/rules/ACL4SSR/Clash/config/ACL4SSR_Online_Full.ini
+503 ACL4SSR_Online_Mini https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/rules/ACL4SSR/Clash/config/ACL4SSR_Online_Mini.ini (推荐)

@@ -15,6 +15,7 @@ permissions:
 env:
   ACL4SSR_REPO: ACL4SSR/ACL4SSR
   ACL4SSR_BRANCH: master
+  ACL4SSR_LOCAL_BASE: https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@dev/rules/ACL4SSR/Clash/
   TARGET_BRANCH: dev
 
 jobs:
@@ -42,6 +43,9 @@ jobs:
           cp /tmp/ACL4SSR/Clash/Ruleset/*.list "$dst/Ruleset/"
           cp /tmp/ACL4SSR/Clash/GeneralClashConfig.yml "$dst/"
           cp /tmp/ACL4SSR/Clash/config/*.ini "$dst/config/"
+          find "$dst/config" -name '*.ini' -print0 | xargs -0 sed -i \
+            -e "s#\(^\|,\)rules/ACL4SSR/Clash/#\1${ACL4SSR_LOCAL_BASE}#g" \
+            -e "s#https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/#${ACL4SSR_LOCAL_BASE}#g"
           git add "$dst"
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
