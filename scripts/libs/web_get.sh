@@ -1,6 +1,13 @@
 . "$CRASHDIR"/libs/set_proxy.sh
 
 webget() (
+    set -- "$1" "$(printf '%s' "$2" | tr -d '\r')" "$3" "$4" "$5" "$6"
+    [ "$(printf '%s' "$2" | tr -d '\r\n')" = "$2" ] || return 1
+    case "$2" in
+        *[[:space:]]*) return 1 ;;
+        [Hh][Tt][Tt][Pp]://*|[Hh][Tt][Tt][Pp][Ss]://*) ;;
+        *) return 1 ;;
+    esac
     if pidof CrashCore >/dev/null; then
         setproxy #设置临时代理，【$1】代表下载目录，【$2】代表在线地址
         url=$(printf '%s\n' "$2" |
@@ -9,6 +16,14 @@ webget() (
         url=$(printf '%s\n' "$2" |
             sed 's#https://raw.githubusercontent.com/DWX256OnGitHub/ShellClash/#https://testingcf.jsdelivr.net/gh/DWX256OnGitHub/ShellClash@#')
     fi
+    if [ "$(printf '%s' "$url" | tr -d '\r\n')" != "$url" ]; then
+        url="$2"
+    fi
+    case "$url" in
+        *[[:space:]]*) url="$2" ;;
+        [Hh][Tt][Tt][Pp]://*|[Hh][Tt][Tt][Pp][Ss]://*) ;;
+        *) url="$2" ;;
+    esac
     # ===============================================
 
     #参数【$1】代表下载目录，【$2】代表在线地址
